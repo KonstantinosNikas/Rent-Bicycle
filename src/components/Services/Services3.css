@@ -1,0 +1,39 @@
+.container-serv3{
+    display: flex;
+ }
+ .container-serv33{
+    display: flex;
+    background-image: url('../../assets/C2F9441C-267A-4259-8DC5-8FE9BD14FD75.JPG');
+    background-size: cover;
+    background-position: 100%; /* Adjust background position */
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black color */
+ }
+ 
+ .img-serv3{
+     width: 20rem;
+ }
+ .img-serv33{
+    padding: 0 10rem 0 10rem;
+    width:100%;
+    border-radius: 50%;
+}
+.icons{
+    margin: 3rem;
+}
+ 
+ @media (max-width: 786px) {
+     .container-serv3{
+         flex-wrap: wrap;
+      }
+      .img-serv3{
+         width: 100%;
+     }
+     .img-serv33{
+        padding: 0;
+        width:100%;
+        border-radius: 0;
+    }
+     .icons{
+        margin: 1rem;
+    }
+ }
