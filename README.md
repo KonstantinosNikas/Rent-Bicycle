@@ -1,70 +1,170 @@
-# Getting Started with Create React App
+# Rent Bicycle
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A **React** single‑page app scaffold (Create React App) for a bike‑rental website. Use it as a base to showcase bikes, pricing plans, branches, and a booking/contact flow.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## ✨ Features (starter goals)
 
-### `npm start`
+* Landing page with hero/CTA for booking
+* Bikes catalog (filters by type, size, price)
+* Pricing table (hourly/daily/weekly)
+* Simple booking/contact form (client‑side validation)
+* Responsive layout (mobile‑first)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+*(If your current code is still a skeleton, treat these as roadmap items.)*
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🗂️ Project structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+Rent-Bicycle/
+├─ public/                 # Static assets, index.html
+├─ src/                    # React source code
+│  ├─ components/          # Reusable UI pieces
+│  ├─ pages/               # Top-level pages/views
+│  ├─ hooks/               # Custom hooks (optional)
+│  ├─ assets/              # Images, icons, fonts
+│  └─ styles/              # Global/utility CSS
+├─ package.json            # Scripts & dependencies
+└─ README.md               # You are here
+```
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🚀 Getting started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* **Node.js 18+** (recommended) and **npm**
+* Optional: **nvm** for managing Node versions
 
-### `npm run eject`
+### Install & run
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+# clone
+git clone https://github.com/KonstantinosNikas/Rent-Bicycle.git
+cd Rent-Bicycle
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# install dependencies
+npm install
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# start dev server
+npm start
+# → http://localhost:3000
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Build for production
 
-## Learn More
+```bash
+npm run build
+# outputs optimized static files to ./build
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Test (if tests are added later)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm test
+```
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🔧 Environment variables (optional)
 
-### Analyzing the Bundle Size
+Create a `.env` file for client‑side config. Only variables prefixed with `REACT_APP_` are exposed.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```
+REACT_APP_API_BASE=https://api.example.com
+REACT_APP_MAPS_KEY=xxxxxxxx
+```
 
-### Making a Progressive Web App
+Restart the dev server after changing `.env`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 🧭 Suggested pages/components
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+* **Home** (hero, features, CTA)
+* **Bikes** (grid/list with filters)
+* **Pricing** (cards/table, promos)
+* **Booking** (dates, pickup location, bike selection)
+* **Contact/About** (store info, map)
 
-### Deployment
+Consider **React Router** for page navigation and a simple **context** or **zustand** store for cart/booking state.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+## 🧪 Manual QA checklist
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+* [ ] Mobile layouts (≤ 375px) look good
+* [ ] Forms validate and show errors clearly
+* [ ] No console warnings/errors
+* [ ] Lighthouse Performance/Accessibility ≥ 90
+* [ ] Images optimized with proper dimensions
+
+---
+
+## 🌐 Deploy
+
+### GitHub Pages
+
+1. Add homepage in `package.json` (replace `<user>`):
+
+   ```json
+   { "homepage": "https://<user>.github.io/Rent-Bicycle" }
+   ```
+2. Install and configure gh‑pages:
+
+   ```bash
+   npm i -D gh-pages
+   ```
+
+   Add scripts to `package.json`:
+
+   ```json
+   {
+     "predeploy": "npm run build",
+     "deploy": "gh-pages -d build"
+   }
+   ```
+3. Deploy:
+
+   ```bash
+   npm run deploy
+   ```
+
+### Netlify / Vercel
+
+* **Build command:** `npm run build`
+* **Publish directory:** `build`
+
+---
+
+## 🛣️ Roadmap ideas
+
+* Real booking flow with availability logic
+* Map with branches (Leaflet/Mapbox)
+* Multi‑language (EN/EL)
+* Theme switch (light/dark)
+* Basic e2e tests (Playwright/Cypress)
+
+---
+
+## 🤝 Contributing
+
+1. `git checkout -b feature/your-feature`
+2. `npm run lint && npm test` (if configured)
+3. PR with a concise description and screenshots
+
+---
+
+## 📜 License
+
+No license file yet. If you plan open‑source usage, add **MIT** (`LICENSE`).
+
+---
+
+## 📸 Screenshots
+
+Add screenshots under `docs/images/` and embed them here once available.
